@@ -1323,6 +1323,14 @@ class MainWindow(QMainWindow):
             return
         self._clear_timer.stop()
 
+        # Comando rotore esplicito (N1MM+ "Rotor", dashboard Node-RED):
+        # eseguito come un preset manuale, anche con l'automatismo spento.
+        if target.kind == "rotor" and target.azimuth is not None:
+            az = target.azimuth % 360.0
+            self._log(f"RX [{tag}] comando rotore → {az:03.0f}°")
+            self._rotate(az, f"{target.source} rotore")
+            return
+
         # Banda non abilitata: l'antenna di quella banda non e' sul rotatore.
         allowed, band = self.engine.band_allowed(target)
         if not allowed:

@@ -682,6 +682,15 @@ class TestEngine(unittest.TestCase):
         self.assertAlmostEqual(sol.azimuth,
                                geo.normalize_deg(sol.short_path + 180), places=5)
 
+    def test_rotor_command_is_manual(self):
+        # automatismo spento e differenza sotto soglia: il comando N1MM gira lo stesso
+        eng, ctrl = self._engine(auto_rotate=False, auto_threshold=30.0)
+        ctrl.set_current_bearing(100.0)
+        t = sources.N1mmDecoder().decode(send_test.n1mm_rotor(110.0))
+        sol, sent, why = eng.handle_target(t)
+        self.assertTrue(sent, why)
+        self.assertIn("manuale", why)
+
     def test_threshold_blocks_small_moves(self):
         eng, ctrl = self._engine(auto_threshold=30.0)
         ctrl.set_current_bearing(100.0)

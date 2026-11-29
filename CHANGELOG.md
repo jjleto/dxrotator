@@ -3,6 +3,16 @@
 Tutte le versioni sono state provate su un impianto reale: Hy-Gain T2X con
 controller DCU-1, macOS, WSJT-X e N1MM+.
 
+## 1.15.0
+
+- **I comandi rotore N1MM sono comandi manuali.** Il broadcast "Rotor" di
+  N1MM+ (`<N1MMRotor><goazi>`) e i pulsanti di puntamento rapido della
+  dashboard Node-RED (NA, SA, EU, AF, AS, OC) sono richieste esplicite
+  dell'operatore: ora vengono eseguiti come i preset, anche con la rotazione
+  automatica spenta e senza soglia. Prima venivano scartati con
+  "automatismo disattivato". Basta avere attivo l'ascolto N1MM-rotore; per
+  riceverli da un altro computer l'host deve essere `0.0.0.0`.
+
 ## 1.14.0
 
 - **App Nap disattivato su macOS.** Con DXRotator ridotta a icona o coperta da

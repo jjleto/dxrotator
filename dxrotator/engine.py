@@ -209,6 +209,17 @@ class RotatorEngine:
         if sol is None:
             return (None, False, self.last_skip_reason)
 
+        # Comando rotore esplicito (broadcast "Rotor" di N1MM+, pulsanti della
+        # dashboard Node-RED): e' una richiesta dell'operatore, non un dato da
+        # seguire. Va eseguito come un preset manuale, anche con l'automatismo
+        # spento e senza soglia. L'opt-in e' aver attivato l'ascolto N1MM-rotore.
+        if target.kind == "rotor":
+            if self.controller.travel_to(sol.azimuth) is None:
+                return (sol, False, f"{sol.azimuth:.0f}° fuori dall'escursione del rotore")
+            sent = self.rotate_to(sol.azimuth, force=True)
+            return (sol, sent, "comando rotore manuale" if sent
+                    else self.controller.state.last_error)
+
         if not self.source_enabled(target):
             return (sol, False, f"sorgente {target.source}/{target.kind} non abilitata")
 
